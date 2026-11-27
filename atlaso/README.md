@@ -19,7 +19,7 @@ captures what's new after every turn. Fully automatic; nothing to type.
 - One memory across every AI tool you use — what Claude Code learns, Cursor, Codex, and the rest already know
 - Personal memory that follows you, plus per-project memory keyed to each repo
 - Secrets scrubbed client-side before anything is stored; your memory is never trained on or sold
-- Free for one device and one tool — no credit card ([pricing](https://www.atlaso.ai/pricing))
+- Free on every device and in every tool, with no device or tool limit ([pricing](https://www.atlaso.ai/pricing))
 
 **Links:** [Why Atlaso for Claude Code](https://www.atlaso.ai/for/claude-code) ·
 [Setup guide](https://docs.atlaso.ai/tools/claude-code) ·

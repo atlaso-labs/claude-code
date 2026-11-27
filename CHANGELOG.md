@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.21] - 2026-11-27
+
+When this device stops syncing, the start-of-session notice now says why and what to do, with the date it stopped. It shows again at most once a day until the device is connected again (once a week, and at most four times, when you chose it, such as removing the tool or signing the device out). If several tools share the device, you see one sign-in notice a day, not one per tool.
+
+If the device's sign-in expired, Atlaso may open a browser window so you can approve this device again; you can also run `atlaso connect`. This happens at most once a day and three times in total, and never for a tool you removed or a device you signed out.
+
+Notes an older version of Atlaso kept only on this device are no longer stuck there. Older versions didn't record which Atlaso account a note belongs to, so Atlaso asks first: run `atlaso held` to see them and add them to your account. A reminder appears at most once a day while there are some, and goes quiet for 30 days if you say not now.
+
+Notes are kept for the right account: a note saved while this device was connected to one Atlaso account is never uploaded to a different account connected later. It stays on this device and uploads if you connect the first account again.
+
+Secret masking now catches passwords in more connection strings and keeps an exact blank such as `REDACTED` as written.
+
+Atlaso is free on every tool and device, and the plugin no longer mentions Atlaso Pro or asks you to upgrade. If an Atlaso server still answers with an older plan rule, the plugin behaves as before, and its notice now says that Atlaso is free with no device or tool limit, that you can run `atlaso setup` again, and that support@atlaso.ai can help if sync stays unavailable. The Atlaso `ambient` tool and connecting a device say the same.
+
+Three more credential formats are redacted before a note is saved or shown to the AI: a Google API key that ends in "-", Google's "AQ." authorization keys, and Atlaso browser tokens that start with `atbt_`. The secret filter's running time now grows in step with the length of the text, so a very long turn can no longer hold up a hook in the filter; its other results are unchanged.
+
+Background sync no longer asks the Atlaso server for your Ambient Memory context again when it was checked in the last 5 minutes (for example by session start). Session start still checks with the server every time.
+
+When the plugin searches your Atlaso memory for a prompt, a password, API key, token or private key in that prompt is now replaced with a `[REDACTED:...]` marker before the search goes to the Atlaso server. A prompt with nothing to redact is searched exactly as before.
+
 ## [0.1.20] - 2026-10-27
 
 Faster memory on the first prompt after a break. After more than 10 minutes without a prompt, the plugin used to check your plan with the Atlaso server and only then ask it for memory: two trips to the server before the prompt. It now makes one trip. The server sends the plan check together with the memory, and the plugin uses the notes only if that check says this tool is still connected. When the Atlaso server does not answer in time, the search of notes on this device now uses only the main words of your prompt and has its own time limit, so the hook finishes in time, often with notes from this device, instead of being stopped with none. Each recall also writes one timing line on this device (stage names and milliseconds only, never any text from your prompts or notes) to `health/recall-timing.log` in Atlaso's folder. Nothing uploads it. `ATLASO_HOOK_TIMING=0` turns it off.
@@ -22,7 +42,7 @@ A finished turn is now written to this device before any network call, so a slow
 
 A turn saved on this device is uploaded only by the tool that captured it, after that tool's own plan check. Another Atlaso tool syncing on the same machine no longer uploads it, so a tool that is local-only on your plan keeps its turns on this device.
 
-Reconnecting a saved device renews that same device. Atlaso now keeps a reconnect proof, issued when you connect, in the owner-only auth file on this device and sends it when this device reconnects. A connection saved before this release, or one whose proof has expired, is renewed after you approve the link that opens in your browser; it never takes a second device slot on the Free plan.
+Reconnecting a saved device renews that same device. Atlaso now keeps a reconnect proof, issued when you connect, in the owner-only auth file on this device and sends it when this device reconnects. A connection saved before this release, or one whose proof has expired, is renewed after you approve the link that opens in your browser; it keeps the same device identity. Atlaso now has no device or tool limit.
 
 ## [0.1.16] - 2026-09-30
 

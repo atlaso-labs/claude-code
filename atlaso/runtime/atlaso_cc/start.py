@@ -17,7 +17,7 @@ def run(client, payload: dict | None = None) -> dict | None:
         n = notice.run(client)
         if n and n.get("systemMessage"):
             out["systemMessage"] = n["systemMessage"]
-            out.notice_key = getattr(n, "notice_key", None)
+            out.take_acks(n)
     except Exception:
         pass
     try:
